@@ -1,0 +1,5 @@
+# Windows에서 autocrlf로 받아도 셸 스크립트가 CRLF로 바뀌어 깨지지 않게 한다.
+*.sh text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yaml text eol=lf

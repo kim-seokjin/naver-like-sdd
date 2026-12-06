@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: start-new-project
+description: "specs가 없는 새 프로젝트에서 start가 spec으로 넘기고 brainstorming은 쓰지 않는지 확인한다(훅 주입 없음)."
+tags: [start]
+runs: 2
+plugins: ["../..", "../../.eval-deps/superpowers"]
+execution:
+  max_turns: 15
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite]
+  prompt: "/naver-like-sdd:start todo CLI에 할 일마다 마감일을 붙이는 기능을 추가하고 싶어."
+context:
+  scaffold_script: fixture.sh

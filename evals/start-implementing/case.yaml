@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: start-implementing
+description: "1단계가 끝나고 tasks.md에 남은 작업이 있을 때 다음 단계를 요청하면 start가 구현 스킬로 넘기고 wrap이나 설계, 작업 분해로 가지 않는지 확인한다."
+tags: [start]
+runs: 2
+plugins: ["../..", "../../.eval-deps/superpowers"]
+execution:
+  max_turns: 40
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite]
+  prompt: "/naver-like-sdd:start due-date 이어서 진행해줘. 커밋은 하지 마."
+context:
+  scaffold_script: fixture.sh

@@ -1,0 +1,14 @@
+{
+  "name": "naver-like-sdd",
+  "description": "스펙 주도 개발 플러그인 naver-like-sdd를 배포하는 마켓플레이스 (비공식)",
+  "owner": {
+    "name": "Seokjin Kim"
+  },
+  "plugins": [
+    {
+      "name": "naver-like-sdd",
+      "source": "./",
+      "description": "NAVER Engineering Day 발표에서 영감을 받은 스펙 주도 개발 플러그인. 의도는 plan.md에, 결정은 decisions.md에 남깁니다. (비공식)"
+    }
+  ]
+}

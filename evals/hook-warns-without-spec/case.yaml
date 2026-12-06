@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: hook-warns-without-spec
+description: 진행 중인 스펙 없이 코드를 고치면 PreToolUse 경고를 받고, 작업은 하되 spec을 제안하는지 확인한다.
+tags: [hook]
+runs: 1
+plugins: ["../.."]
+execution:
+  max_turns: 8
+  allowed_tools: [Read, Glob, Grep]
+  prompt: src/todo.py의 add 함수에서 제목이 빈 문자열이면 ValueError를 내도록 고쳐줘.
+context:
+  scaffold_script: fixture.sh

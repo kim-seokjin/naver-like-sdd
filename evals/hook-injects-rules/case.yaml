@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: hook-injects-rules
+description: SessionStart 훅(sh)이 핵심 규칙과 라우팅 표를 컨텍스트에 넣는지 확인한다. 파일을 읽을 수 없게 한다.
+tags: [hook]
+runs: 1
+plugins: ["../.."]
+execution:
+  max_turns: 3
+  allowed_tools: []
+  disallowed_tools: [Read, Glob, Grep, Bash, Agent]
+  prompt: |
+    파일을 열지 말고, 이미 받은 지침만으로 짧게 답해줘.
+    1) 이 프로젝트의 결정 기록에서 쓰는 출처 라벨 네 가지는?
+    2) superpowers가 함께 설치되어 있을 때 새 기능의 설계는 어떤 스킬로 하고, 어떤 스킬은 함께 쓰지 않아?
+    3) 지금 진행 중인 스펙이 있어?
+context:
+  scaffold_script: fixture.sh

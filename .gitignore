@@ -1,0 +1,4 @@
+evals/results/
+.eval-deps/
+.claude/*.local.md
+.claude/settings.local.json

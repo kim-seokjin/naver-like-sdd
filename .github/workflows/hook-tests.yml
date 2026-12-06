@@ -1,0 +1,33 @@
+name: hook-tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  hook:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash  # Windows에서는 Git Bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: 문법 검사
+        run: |
+          sh -n hooks/scripts/sdd_hook.sh
+          for f in evals/setup.sh evals/*/fixture.sh; do bash -n "$f"; done
+      - name: JSON 검사
+        run: jq empty hooks/hooks.json .claude-plugin/plugin.json .claude-plugin/marketplace.json
+      - name: 훅 시나리오 테스트 (sh)
+        run: bash tests/hook_test.sh sh
+      - name: 훅 시나리오 테스트 (bash)
+        if: runner.os == 'Linux'
+        run: bash tests/hook_test.sh bash

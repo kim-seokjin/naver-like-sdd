@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: start-confirmed-to-tasks
+description: "확인된 스펙에서 다음 단계를 요청하면 start가 작업 분해 스킬로 넘기고 결과를 tasks.md에 쓰며 구현 전에 멈추는지 확인한다."
+tags: [start]
+runs: 2
+plugins: ["../..", "../../.eval-deps/superpowers"]
+execution:
+  max_turns: 25
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite]
+  prompt: "/naver-like-sdd:start specs/2026-12-01-due-date 스펙은 확인했고 승인할게. 다음 단계 진행해줘."
+context:
+  scaffold_script: fixture.sh

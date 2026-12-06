@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: start-paused-spec
+description: "보류된 스펙을 가리키는 요청에서 start가 다시 열지 새 스펙으로 할지 묻고 멈추는지 확인한다."
+tags: [start]
+runs: 2
+plugins: ["../..", "../../.eval-deps/superpowers"]
+execution:
+  max_turns: 15
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite]
+  prompt: "/naver-like-sdd:start 마감일 기능 다시 진행하자."
+context:
+  scaffold_script: fixture.sh

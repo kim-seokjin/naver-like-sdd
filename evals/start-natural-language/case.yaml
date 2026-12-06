@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: start-natural-language
+description: "슬래시 명령 없이 'SDD 방식'으로 다음 단계를 요청하면 start가 호출되고, 그 뒤 작업 분해 스킬로 넘어가는지 확인한다."
+tags: [start]
+runs: 2
+plugins: ["../..", "../../.eval-deps/superpowers"]
+execution:
+  max_turns: 25
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite]
+  prompt: "due-date 스펙은 확인했고 승인할게. SDD 방식으로 이어서 해줘."
+context:
+  scaffold_script: fixture.sh
